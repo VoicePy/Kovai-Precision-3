@@ -1,0 +1,126 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "autoname": "PRO-SPEC-.#####",
+ "creation": "2026-12-10 22:08:25.198114",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "item",
+  "motor_power",
+  "pump_type",
+  "voltage",
+  "maximum_suction_lift",
+  "maximum_head",
+  "maximum_flow",
+  "column_break_hdaq",
+  "item_name",
+  "suitable_for_tank",
+  "suitable_for_well",
+  "suitable_for_borewell",
+  "performance_points"
+ ],
+ "fields": [
+  {
+   "fieldname": "item",
+   "fieldtype": "Link",
+   "label": "Item",
+   "options": "Item"
+  },
+  {
+   "fieldname": "motor_power",
+   "fieldtype": "Select",
+   "label": "Motor Power",
+   "options": "1 HP\n3 HP\n5 HP"
+  },
+  {
+   "fieldname": "pump_type",
+   "fieldtype": "Select",
+   "label": "Pump Type",
+   "options": "Water Pump"
+  },
+  {
+   "fieldname": "voltage",
+   "fieldtype": "Float",
+   "label": "Voltage"
+  },
+  {
+   "fieldname": "maximum_head",
+   "fieldtype": "Float",
+   "label": "Maximum Head"
+  },
+  {
+   "fieldname": "maximum_flow",
+   "fieldtype": "Float",
+   "label": "Maximum Flow"
+  },
+  {
+   "fieldname": "maximum_suction_lift",
+   "fieldtype": "Float",
+   "label": "Maximum Suction Lift"
+  },
+  {
+   "fieldname": "column_break_hdaq",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "item.item_name",
+   "fieldname": "item_name",
+   "fieldtype": "Data",
+   "label": "Item Name"
+  },
+  {
+   "default": "0",
+   "fieldname": "suitable_for_tank",
+   "fieldtype": "Check",
+   "label": "Suitable for Tank"
+  },
+  {
+   "default": "0",
+   "fieldname": "suitable_for_well",
+   "fieldtype": "Check",
+   "label": "Suitable for Well"
+  },
+  {
+   "default": "0",
+   "fieldname": "suitable_for_borewell",
+   "fieldtype": "Check",
+   "label": "Suitable for Borewell"
+  },
+  {
+   "fieldname": "performance_points",
+   "fieldtype": "Table",
+   "label": "Performance Points",
+   "options": "Pump Performance Point"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-12-11 10:18:26.052098",
+ "modified_by": "Administrator",
+ "module": "Kovai Precision",
+ "name": "Product Specification",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

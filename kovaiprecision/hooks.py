@@ -155,23 +155,11 @@ app_license = "mit"
 # Scheduled Tasks
 # ---------------
 
-# scheduler_events = {
-# 	"all": [
-# 		"kovaiprecision.tasks.all"
-# 	],
-# 	"daily": [
-# 		"kovaiprecision.tasks.daily"
-# 	],
-# 	"hourly": [
-# 		"kovaiprecision.tasks.hourly"
-# 	],
-# 	"weekly": [
-# 		"kovaiprecision.tasks.weekly"
-# 	],
-# 	"monthly": [
-# 		"kovaiprecision.tasks.monthly"
-# 	],
-# }
+scheduler_events = {
+	"daily": [
+		"kovaiprecision.email_send.notify_warranty_expire"
+	],
+}
 
 # Testing
 # -------

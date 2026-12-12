@@ -1,0 +1,183 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "autoname": "KPE-SETTINGS-.#####",
+ "creation": "2026-12-11 10:47:32.182790",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "company_details_section",
+  "company_name",
+  "supplier_performance_settings_section",
+  "quality_weight",
+  "price_weight",
+  "responsiveness_weight",
+  "rejection_rate_limit",
+  "rejection_variation_limit",
+  "column_break_axsd",
+  "consistency_weight",
+  "delivery_weight",
+  "total_weight",
+  "repeat_failure_penalty",
+  "target_resolution_days",
+  "make_or_buy_settings_section",
+  "inventory_holding_cost",
+  "overhead_method",
+  "lead_time_buffer_days",
+  "column_break_mmrx",
+  "electricity_rate_per_kwh",
+  "overhead_percent",
+  "capacity_percent__copy"
+ ],
+ "fields": [
+  {
+   "fieldname": "company_details_section",
+   "fieldtype": "Section Break",
+   "label": "Company Details"
+  },
+  {
+   "default": "Kovai Precision Engineering",
+   "fieldname": "company_name",
+   "fieldtype": "Link",
+   "label": "Company Name",
+   "options": "Company"
+  },
+  {
+   "fieldname": "supplier_performance_settings_section",
+   "fieldtype": "Section Break",
+   "label": "Supplier Performance Settings"
+  },
+  {
+   "default": "45",
+   "fieldname": "quality_weight",
+   "fieldtype": "Percent",
+   "label": "Quality Weight(%)"
+  },
+  {
+   "default": "20",
+   "fieldname": "price_weight",
+   "fieldtype": "Percent",
+   "label": "Price Weight(%)"
+  },
+  {
+   "default": "5",
+   "fieldname": "responsiveness_weight",
+   "fieldtype": "Percent",
+   "label": "Responsiveness Weight(%)"
+  },
+  {
+   "fieldname": "column_break_axsd",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "10",
+   "fieldname": "consistency_weight",
+   "fieldtype": "Percent",
+   "label": "Consistency Weight(%)"
+  },
+  {
+   "default": "20",
+   "fieldname": "delivery_weight",
+   "fieldtype": "Percent",
+   "label": "Delivery Weight(%)"
+  },
+  {
+   "bold": 1,
+   "fieldname": "total_weight",
+   "fieldtype": "Percent",
+   "label": "Total Weight(%)"
+  },
+  {
+   "fieldname": "make_or_buy_settings_section",
+   "fieldtype": "Section Break",
+   "label": "Make or Buy Settings"
+  },
+  {
+   "fieldname": "inventory_holding_cost",
+   "fieldtype": "Percent",
+   "label": "Inventory Holding Cost (% per year)"
+  },
+  {
+   "fieldname": "overhead_method",
+   "fieldtype": "Select",
+   "label": "Overhead Method",
+   "options": "Percentage of Direct Cost\nPer Machine Hour\nBOM Operating Cost"
+  },
+  {
+   "fieldname": "lead_time_buffer_days",
+   "fieldtype": "Int",
+   "label": "Lead Time Buffer (days)"
+  },
+  {
+   "fieldname": "column_break_mmrx",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "electricity_rate_per_kwh",
+   "fieldtype": "Currency",
+   "label": "Electricity Rate (per kWh)"
+  },
+  {
+   "fieldname": "overhead_percent",
+   "fieldtype": "Percent",
+   "label": "Overhead Percent (%)"
+  },
+  {
+   "fieldname": "capacity_percent__copy",
+   "fieldtype": "Percent",
+   "label": "Capacity Percent (%) Copy"
+  },
+  {
+   "default": "5",
+   "fieldname": "rejection_rate_limit",
+   "fieldtype": "Percent",
+   "label": "Rejection Rate Limit (%)"
+  },
+  {
+   "default": "3",
+   "fieldname": "rejection_variation_limit",
+   "fieldtype": "Percent",
+   "label": "Rejection Variation Limit (%)"
+  },
+  {
+   "default": "10",
+   "fieldname": "repeat_failure_penalty",
+   "fieldtype": "Float",
+   "label": "Repeat Failure Penalty"
+  },
+  {
+   "default": "5",
+   "fieldname": "target_resolution_days",
+   "fieldtype": "Int",
+   "label": "Target Resolution Days"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-12-11 12:02:07.778028",
+ "modified_by": "Administrator",
+ "module": "Kovai Precision",
+ "name": "Kovai Precision Settings",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

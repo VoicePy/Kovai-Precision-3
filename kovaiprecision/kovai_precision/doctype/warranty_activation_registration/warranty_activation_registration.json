@@ -1,0 +1,202 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "autoname": "WARRANTY-ACTIVATION-.####",
+ "creation": "2026-12-10 22:15:27.055715",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "contact_details_section",
+  "retailer",
+  "sold_to_retailer_document",
+  "retailer_invoice_number",
+  "column_break_gfzt",
+  "customer_name",
+  "customer_email",
+  "customer_mobile",
+  "item_and_warranty_details_section",
+  "serial_number",
+  "item",
+  "item_name",
+  "purchase_date",
+  "purchase_receipt",
+  "column_break_bjtl",
+  "warranty_period_days",
+  "warranty_start_date",
+  "warranty_end_date",
+  "warranty_status",
+  "section_break_snqi",
+  "approval_status",
+  "approved_by",
+  "email_status",
+  "column_break_njbe",
+  "rejection_reason"
+ ],
+ "fields": [
+  {
+   "fieldname": "contact_details_section",
+   "fieldtype": "Section Break",
+   "label": "Contact Details"
+  },
+  {
+   "fieldname": "retailer",
+   "fieldtype": "Link",
+   "label": "Retailer",
+   "options": "Customer"
+  },
+  {
+   "fieldname": "retailer_invoice_number",
+   "fieldtype": "Data",
+   "label": "Retailer Invoice Number"
+  },
+  {
+   "fieldname": "column_break_gfzt",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "customer_name",
+   "fieldtype": "Data",
+   "label": "Customer Name"
+  },
+  {
+   "fieldname": "customer_email",
+   "fieldtype": "Data",
+   "label": "Customer Email",
+   "options": "Email"
+  },
+  {
+   "fieldname": "customer_mobile",
+   "fieldtype": "Phone",
+   "label": "Customer Mobile"
+  },
+  {
+   "fieldname": "item_and_warranty_details_section",
+   "fieldtype": "Section Break",
+   "label": "Item and Warranty Details"
+  },
+  {
+   "fieldname": "item",
+   "fieldtype": "Link",
+   "label": "Item",
+   "options": "Item"
+  },
+  {
+   "fieldname": "serial_number",
+   "fieldtype": "Link",
+   "label": "Serial Number",
+   "options": "Serial No"
+  },
+  {
+   "fieldname": "purchase_date",
+   "fieldtype": "Date",
+   "label": "Purchase Date"
+  },
+  {
+   "fieldname": "approval_status",
+   "fieldtype": "Select",
+   "label": "Approval Status",
+   "options": "Draft\nPending\nApproved\nRejected"
+  },
+  {
+   "fieldname": "column_break_bjtl",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "purchase_receipt",
+   "fieldtype": "Attach",
+   "label": "Purchase Receipt"
+  },
+  {
+   "fieldname": "warranty_start_date",
+   "fieldtype": "Date",
+   "label": "Warranty Start Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "warranty_end_date",
+   "fieldtype": "Date",
+   "label": "Warranty End Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "warranty_status",
+   "fieldtype": "Select",
+   "label": "Warranty Status",
+   "options": "Not Active\nActive\nExpired"
+  },
+  {
+   "fieldname": "sold_to_retailer_document",
+   "fieldtype": "Link",
+   "label": "Sold to Retailer Document",
+   "options": "Delivery Note"
+  },
+  {
+   "fieldname": "item_name",
+   "fieldtype": "Data",
+   "label": "Item Name"
+  },
+  {
+   "fetch_from": "item.warranty_period",
+   "fieldname": "warranty_period_days",
+   "fieldtype": "Int",
+   "label": "Warranty Period (days)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_snqi",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "approved_by",
+   "fieldtype": "Link",
+   "label": "Approved By",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "email_status",
+   "fieldtype": "Select",
+   "label": "Email Status",
+   "options": "Not Sent\nSent\nFailed\nRetrying",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_njbe",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "rejection_reason",
+   "fieldtype": "Small Text",
+   "label": "Rejection Reason"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-12-11 10:37:09.665086",
+ "modified_by": "Administrator",
+ "module": "Kovai Precision",
+ "name": "Warranty Activation Registration",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

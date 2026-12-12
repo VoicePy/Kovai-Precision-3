@@ -1,0 +1,199 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "autoname": "INS-REQ-.####",
+ "creation": "2026-12-10 22:25:41.505274",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "customer_details_section",
+  "customer",
+  "customer_email",
+  "customer_mobile",
+  "column_break_xocp",
+  "installation_address",
+  "item_details_section",
+  "item",
+  "serial_number",
+  "preferred_date",
+  "preferred_time",
+  "column_break_tkrp",
+  "customer_instruction",
+  "technician_details_section",
+  "installation_status",
+  "assigned_date",
+  "assigned_technician",
+  "column_break_pfis",
+  "installation_start_datetime",
+  "installation_completion_datetime",
+  "cancellation_reason",
+  "section_break_nzip",
+  "pump_tested",
+  "test_result",
+  "column_break_aidh",
+  "customer_signature"
+ ],
+ "fields": [
+  {
+   "fieldname": "customer_details_section",
+   "fieldtype": "Section Break",
+   "label": "Customer Details"
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Data",
+   "label": "Customer"
+  },
+  {
+   "fieldname": "customer_email",
+   "fieldtype": "Data",
+   "label": "Customer Email",
+   "options": "Email"
+  },
+  {
+   "fieldname": "customer_mobile",
+   "fieldtype": "Phone",
+   "label": "Customer Mobile"
+  },
+  {
+   "fieldname": "column_break_xocp",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "installation_address",
+   "fieldtype": "Small Text",
+   "label": "Installation Address"
+  },
+  {
+   "fieldname": "item_details_section",
+   "fieldtype": "Section Break",
+   "label": "Item Details"
+  },
+  {
+   "fieldname": "item",
+   "fieldtype": "Link",
+   "label": "Item",
+   "options": "Item"
+  },
+  {
+   "fieldname": "serial_number",
+   "fieldtype": "Link",
+   "label": "Serial Number",
+   "options": "Serial No"
+  },
+  {
+   "fieldname": "column_break_tkrp",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "customer_instruction",
+   "fieldtype": "Text",
+   "label": "Customer Instruction"
+  },
+  {
+   "fieldname": "technician_details_section",
+   "fieldtype": "Section Break",
+   "label": "Technician Details"
+  },
+  {
+   "fieldname": "assigned_date",
+   "fieldtype": "Date",
+   "label": "Assigned Date"
+  },
+  {
+   "fieldname": "assigned_technician",
+   "fieldtype": "Link",
+   "label": "Assigned Technician",
+   "options": "User"
+  },
+  {
+   "fieldname": "column_break_pfis",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "preferred_date",
+   "fieldtype": "Date",
+   "label": "Preferred Date"
+  },
+  {
+   "fieldname": "preferred_time",
+   "fieldtype": "Time",
+   "label": "Preferred Time"
+  },
+  {
+   "fieldname": "installation_status",
+   "fieldtype": "Select",
+   "label": "Installation Status",
+   "options": "Open\nAssigned\nIn-Progress\nCompleted\nCancelled"
+  },
+  {
+   "fieldname": "section_break_nzip",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "customer_signature",
+   "fieldtype": "Signature",
+   "label": "Customer Signature"
+  },
+  {
+   "fieldname": "cancellation_reason",
+   "fieldtype": "Small Text",
+   "label": "Cancellation Reason"
+  },
+  {
+   "fieldname": "installation_start_datetime",
+   "fieldtype": "Datetime",
+   "label": "Installation Start DateTime"
+  },
+  {
+   "default": "0",
+   "fieldname": "pump_tested",
+   "fieldtype": "Check",
+   "label": "Pump Tested"
+  },
+  {
+   "fieldname": "test_result",
+   "fieldtype": "Select",
+   "label": "Test Result",
+   "options": "Passed\nFailed\nRetest Needed"
+  },
+  {
+   "fieldname": "column_break_aidh",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "installation_completion_datetime",
+   "fieldtype": "Datetime",
+   "label": "Installation Completion DateTime"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-12-11 10:46:17.456262",
+ "modified_by": "Administrator",
+ "module": "Kovai Precision",
+ "name": "Installation Request",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}
