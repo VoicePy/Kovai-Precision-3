@@ -6,7 +6,9 @@
 
 - POS => IN POS SCREEN => SHOW COPONENTS INSIDE A `PRODUCT BUNDLE`, `ITEM` based on `BOM & PRODUCT BUNDLE Doctypes` to cashier.
 
-- Customer Page - (Home WEBPAGE to access forms and webpage) 
+- Customer Page - (Home WEBPAGE to access forms and webpage)
+
+- HOOKS(fixtures, override_whitelisted_methods, doc_events, before_install, after_install,doctype_js, page_js,  )
 
 ### Kovai Precision
 
