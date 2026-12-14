@@ -1,0 +1,144 @@
+{% extends "templates/web.html" %}
+
+{% block title %}Pump Recommender — Kovai Precision{% endblock %}
+
+{% block page_content %}
+<div class="kp-rec-wrapper">
+	<div class="kp-rec-header">
+		<span class="kp-rec-eyebrow">Kovai Precision • AI Pump Advisor</span>
+		<h1>Find the Right Water Pump</h1>
+		<p class="kp-rec-subtitle">
+			Enter your application, water source, elevation, pipe run, and flow requirements.
+			We match your needs against our verified pump catalog using Gemini AI.
+		</p>
+	</div>
+
+	<div class="kp-rec-card">
+		<form id="kp-recommender-form" novalidate>
+			<div class="kp-rec-grid">
+				<div class="kp-field">
+					<label for="kp-application">Application <span class="kp-req">*</span></label>
+					<select id="kp-application" name="application" class="form-control" required>
+						<option value="Home / Domestic Water Supply">Home / Domestic Water Supply</option>
+						<option value="Overhead Tank Filling">Overhead Tank Filling</option>
+						<option value="Agriculture / Irrigation">Agriculture / Irrigation</option>
+						<option value="Garden / Lawn Watering">Garden / Lawn Watering</option>
+						<option value="Commercial / Apartment Building">Commercial / Apartment Building</option>
+						<option value="Industrial Water Transfer">Industrial Water Transfer</option>
+						<option value="__custom__">Other (Specify)</option>
+					</select>
+					<input
+						type="text"
+						id="kp-application-custom"
+						class="form-control mt-2 d-none"
+						placeholder="Describe your application..."
+					/>
+				</div>
+
+				<div class="kp-field">
+					<label for="kp-water-source">Water Source <span class="kp-req">*</span></label>
+					<select id="kp-water-source" name="water_source" class="form-control" required>
+						<option value="Tank / Underground Sump">Tank / Underground Sump</option>
+						<option value="Open Well">Open Well</option>
+						<option value="Borewell">Borewell</option>
+						<option value="Municipal / Direct Pipeline">Municipal / Direct Pipeline</option>
+						<option value="River / Canal / Pond">River / Canal / Pond</option>
+					</select>
+				</div>
+
+				<div class="kp-field">
+					<label for="kp-vertical-height">
+						Vertical Height (feet) <span class="kp-req">*</span>
+					</label>
+					<input
+						type="number"
+						id="kp-vertical-height"
+						name="vertical_height"
+						class="form-control"
+						min="0"
+						step="0.5"
+						value="30"
+						placeholder="e.g. 30"
+						required
+					/>
+					<small class="kp-hint" id="kp-height-hint">
+						Vertical lift from water level to outlet (30 ft ≈ 9.1 m).
+					</small>
+				</div>
+
+				<div class="kp-field">
+					<label for="kp-pipe-length">
+						Total Pipe Length (feet) <span class="kp-req">*</span>
+					</label>
+					<input
+						type="number"
+						id="kp-pipe-length"
+						name="pipe_length"
+						class="form-control"
+						min="0"
+						step="1"
+						value="80"
+						placeholder="e.g. 80"
+						required
+					/>
+					<small class="kp-hint" id="kp-pipe-hint">
+						Total horizontal + vertical pipe run (80 ft ≈ 24.4 m).
+					</small>
+				</div>
+
+				<div class="kp-field kp-field-full">
+					<label for="kp-required-flow">
+						Required Flow Rate (Litres / Hour) <span class="kp-req">*</span>
+					</label>
+					<input
+						type="number"
+						id="kp-required-flow"
+						name="required_flow"
+						class="form-control"
+						min="1"
+						step="50"
+						value="2000"
+						placeholder="e.g. 2000"
+						required
+					/>
+					<div class="kp-presets" aria-label="Quick flow presets">
+						<span class="kp-presets-label">Quick presets:</span>
+						<button type="button" class="kp-preset-btn" data-flow="1200">1,200 LPH (Small Home)</button>
+						<button type="button" class="kp-preset-btn" data-flow="2500">2,500 LPH (2–3 Storey Home)</button>
+						<button type="button" class="kp-preset-btn" data-flow="5000">5,000 LPH (Large Tank / Garden)</button>
+						<button type="button" class="kp-preset-btn" data-flow="10000">10,000 LPH (Agriculture)</button>
+					</div>
+				</div>
+			</div>
+
+			<div id="kp-error-box" class="alert alert-danger mt-3 d-none" role="alert"></div>
+
+			<div class="kp-actions">
+				<button type="submit" id="kp-submit-btn" class="btn btn-primary kp-submit-btn">
+					<span class="kp-btn-label">Recommend Suitable Pump</span>
+					<span class="kp-btn-loading d-none">
+						<span class="spinner-border spinner-border-sm mr-1" role="status" aria-hidden="true"></span>
+						Analyzing Specifications...
+					</span>
+				</button>
+			</div>
+		</form>
+	</div>
+
+	<section id="kp-results-section" class="kp-results d-none" aria-live="polite">
+		<div class="kp-summary-card">
+			<div class="kp-summary-top">
+				<div>
+					<h2 id="kp-summary-title">Recommendation Result</h2>
+					<p id="kp-inputs-echo" class="kp-inputs-echo"></p>
+				</div>
+				<span id="kp-model-badge" class="kp-badge kp-badge-ai d-none"></span>
+			</div>
+			<p id="kp-summary-text" class="kp-summary-text"></p>
+			<p id="kp-alternatives-note" class="kp-alternatives-note d-none"></p>
+		</div>
+
+		<div id="kp-pumps-list" class="kp-pumps-list"></div>
+	</section>
+</div>
+{% endblock %}

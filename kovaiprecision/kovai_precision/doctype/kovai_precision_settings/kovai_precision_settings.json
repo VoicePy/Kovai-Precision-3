@@ -13,14 +13,21 @@
   "quality_weight",
   "price_weight",
   "responsiveness_weight",
-  "rejection_rate_limit",
-  "rejection_variation_limit",
   "column_break_axsd",
   "consistency_weight",
   "delivery_weight",
   "total_weight",
-  "repeat_failure_penalty",
+  "supplier_scoring_thresholds_section",
+  "minimum_inspections",
+  "minimum_receipts",
+  "target_on_time_delivery",
+  "rejection_variation_limit",
+  "target_response_hours",
   "target_resolution_days",
+  "column_break_scoring_toggles",
+  "enable_price_scoring",
+  "enable_consistency_scoring",
+  "enable_responsiveness_scoring",
   "make_or_buy_settings_section",
   "inventory_holding_cost",
   "overhead_method",
@@ -89,6 +96,69 @@
    "label": "Total Weight(%)"
   },
   {
+   "fieldname": "supplier_scoring_thresholds_section",
+   "fieldtype": "Section Break",
+   "label": "Supplier Scoring Thresholds & Toggles"
+  },
+  {
+   "default": "3",
+   "fieldname": "minimum_inspections",
+   "fieldtype": "Int",
+   "label": "Minimum Inspections"
+  },
+  {
+   "default": "3",
+   "fieldname": "minimum_receipts",
+   "fieldtype": "Int",
+   "label": "Minimum Receipts"
+  },
+  {
+   "default": "95",
+   "fieldname": "target_on_time_delivery",
+   "fieldtype": "Percent",
+   "label": "Target On-Time Delivery (%)"
+  },
+  {
+   "default": "3",
+   "fieldname": "rejection_variation_limit",
+   "fieldtype": "Float",
+   "label": "Rejection Variation Limit"
+  },
+  {
+   "default": "24",
+   "fieldname": "target_response_hours",
+   "fieldtype": "Float",
+   "label": "Target Response Hours"
+  },
+  {
+   "default": "7",
+   "fieldname": "target_resolution_days",
+   "fieldtype": "Float",
+   "label": "Target Resolution Days"
+  },
+  {
+   "fieldname": "column_break_scoring_toggles",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "enable_price_scoring",
+   "fieldtype": "Check",
+   "label": "Enable Price Scoring"
+  },
+  {
+   "default": "1",
+   "fieldname": "enable_consistency_scoring",
+   "fieldtype": "Check",
+   "label": "Enable Consistency Scoring"
+  },
+  {
+   "default": "1",
+   "fieldname": "enable_responsiveness_scoring",
+   "fieldtype": "Check",
+   "label": "Enable Responsiveness Scoring"
+  },
+  {
    "fieldname": "make_or_buy_settings_section",
    "fieldtype": "Section Break",
    "label": "Make or Buy Settings"
@@ -127,37 +197,13 @@
    "fieldname": "capacity_percent__copy",
    "fieldtype": "Percent",
    "label": "Capacity Percent (%) Copy"
-  },
-  {
-   "default": "5",
-   "fieldname": "rejection_rate_limit",
-   "fieldtype": "Percent",
-   "label": "Rejection Rate Limit (%)"
-  },
-  {
-   "default": "3",
-   "fieldname": "rejection_variation_limit",
-   "fieldtype": "Percent",
-   "label": "Rejection Variation Limit (%)"
-  },
-  {
-   "default": "10",
-   "fieldname": "repeat_failure_penalty",
-   "fieldtype": "Float",
-   "label": "Repeat Failure Penalty"
-  },
-  {
-   "default": "5",
-   "fieldname": "target_resolution_days",
-   "fieldtype": "Int",
-   "label": "Target Resolution Days"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "issingle": 1,
  "links": [],
- "modified": "2026-12-11 12:02:07.778028",
+ "modified": "2026-12-14 16:31:33.634183",
  "modified_by": "Administrator",
  "module": "Kovai Precision",
  "name": "Kovai Precision Settings",

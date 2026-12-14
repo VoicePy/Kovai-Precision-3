@@ -40,10 +40,10 @@ app_license = "mit"
 # webform_include_css = {"doctype": "public/css/doctype.css"}
 
 # include js in page
-# page_js = {"page" : "public/js/file.js"}
+page_js = {"point-of-sale": "public/js/pos_component_visibility.js"}
 
 # include js in doctype views
-# doctype_js = {"doctype" : "public/js/doctype.js"}
+doctype_js = {"Quality Inspection" : "public/js/quality_inspection.js"}
 # doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
 # doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}
 # doctype_calendar_js = {"doctype" : "public/js/doctype_calendar.js"}
@@ -85,8 +85,9 @@ app_license = "mit"
 # Installation
 # ------------
 
-# before_install = "kovaiprecision.install.before_install"
-# after_install = "kovaiprecision.install.after_install"
+before_install = "kovaiprecision.install.before_install"
+after_install = "kovaiprecision.install.after_install"
+after_migrate = "kovaiprecision.quality_inspection_return.ensure_quality_inspection_custom_field"
 
 # Uninstallation
 # ------------
@@ -144,13 +145,19 @@ app_license = "mit"
 # ---------------
 # Hook on document methods and events
 
-# doc_events = {
-# 	"*": {
-# 		"on_update": "method",
-# 		"on_cancel": "method",
-# 		"on_trash": "method"
-# 	}
-# }
+doc_events = {
+	"Sales Invoice": {
+		"validate": "kovaiprecision.api.assign_pos_packed_item_warehouses",
+	},
+	"POS Invoice": {
+		"validate": "kovaiprecision.api.assign_pos_packed_item_warehouses",
+	},
+	"Purchase Receipt": {
+		"before_validate": "kovaiprecision.quality_inspection_return.ensure_return_validation_patch",
+		"validate": "kovaiprecision.quality_inspection_return.validate_purchase_return_limits",
+		"before_submit": "kovaiprecision.quality_inspection_return.validate_purchase_return_limits",
+	},
+}
 
 # Scheduled Tasks
 # ---------------
@@ -176,10 +183,45 @@ scheduler_events = {
 
 # Overriding Methods
 # ------------------------------
-#
-# override_whitelisted_methods = {
-# 	"frappe.desk.doctype.event.event.get_events": "kovaiprecision.event.get_events"
-# }
+
+override_whitelisted_methods = {
+	"erpnext.accounts.doctype.pos_invoice.pos_invoice.get_stock_availability": "kovaiprecision.api.get_stock_availability",
+	"erpnext.selling.page.point_of_sale.point_of_sale.get_items": "kovaiprecision.api.pos_get_items",
+}
+
+# Overriding Methods
+# ------------------------------
+fixtures = [
+	{
+		"dt": "Custom HTML Block",
+		"filters": [["name", "in", ["Kovaiprecision Welcome"]]],
+	},
+	{
+		"dt": "Website Sidebar",
+		"filters": [["name", "in", ["Customer Sidebar"]]],
+	},
+	{
+		"dt": "Custom Field",
+		"filters": [["module", "=", "Kovai Precision"]],
+	},
+	{
+		"dt": "Property Setter",
+		"filters": [["module", "=", "Kovai Precision"]],
+	},
+	{
+		"dt": "Workflow",
+		"filters": [["document_type", "in", ["Warranty Activation Registration"]]],
+	},
+	{"dt": "Workflow State"},
+	{"dt": "Workflow Action Master"},
+	{
+		"dt": "Custom DocPerm",
+		"filters": [["parent", "in", ["Warranty Activation Registration", "Installation Request"]]],
+	}
+
+]
+
+
 #
 # each overriding function accepts a `data` argument;
 # generated from the base implementation of the doctype dashboard,
@@ -249,4 +291,3 @@ scheduler_events = {
 # ------------
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
-

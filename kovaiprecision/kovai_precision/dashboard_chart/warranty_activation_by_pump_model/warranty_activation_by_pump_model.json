@@ -1,0 +1,40 @@
+{
+ "based_on": "",
+ "chart_name": "Warranty Activation By Pump Model",
+ "chart_type": "Report",
+ "creation": "2026-12-14 14:10:59.089946",
+ "currency": "INR",
+ "docstatus": 0,
+ "doctype": "Dashboard Chart",
+ "document_type": "",
+ "dynamic_filters_json": "{}",
+ "filters_json": "{}",
+ "group_by_type": "Count",
+ "idx": 0,
+ "is_public": 1,
+ "is_standard": 1,
+ "modified": "2026-12-14 14:10:59.089946",
+ "modified_by": "Administrator",
+ "module": "Kovai Precision",
+ "name": "Warranty Activation By Pump Model",
+ "number_of_groups": 0,
+ "owner": "Administrator",
+ "parent_document_type": "",
+ "report_name": "Warranty Activation By Pump Model",
+ "roles": [],
+ "show_values_over_chart": 0,
+ "source": "",
+ "time_interval": "Yearly",
+ "timeseries": 0,
+ "timespan": "Last Year",
+ "type": "Bar",
+ "use_report_chart": 0,
+ "value_based_on": "",
+ "x_field": "item_name",
+ "y_axis": [
+  {
+   "color": "#0571B8",
+   "y_field": "count"
+  }
+ ]
+}

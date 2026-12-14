@@ -1,0 +1,31 @@
+[
+ {
+  "docstatus": 0,
+  "doctype": "Website Sidebar",
+  "modified": "2026-12-14 15:52:53.107028",
+  "name": "Customer Sidebar",
+  "sidebar_items": [
+   {
+    "group": null,
+    "route": "/home",
+    "title": "Home"
+   },
+   {
+    "group": "Customer",
+    "route": "/warranty-activation",
+    "title": "Warranty Activation"
+   },
+   {
+    "group": "Customer",
+    "route": "/installation-request",
+    "title": "Installation Request"
+   },
+   {
+    "group": "Customer",
+    "route": "/pump-recommender",
+    "title": "Pump Recommendation"
+   }
+  ],
+  "title": "Customer Sidebar"
+ }
+]

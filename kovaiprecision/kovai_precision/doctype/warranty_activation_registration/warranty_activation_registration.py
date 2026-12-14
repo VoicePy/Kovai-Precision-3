@@ -31,15 +31,17 @@ class WarrantyActivationRegistration(Document):
 		if warranty_done:
 			frappe.throw("Warranty Activation is already in process.")
 
+		
+
 	def before_save(self):
 
 		serial_no = frappe.get_doc("Serial No", self.serial_number)
 
+		self.item = serial_no.item_code
+
 		item_details = frappe.db.get_value("Item",self.item, ["item_name","warranty_period"],as_dict=True)
 
 		serial_no.db_set("warranty_period", item_details.warranty_period)
-
-		self.item = serial_no.item_code
 
 		self.item_name = item_details.item_name
 

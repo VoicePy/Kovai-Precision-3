@@ -1,0 +1,13 @@
+[
+ {
+  "docstatus": 0,
+  "doctype": "Custom HTML Block",
+  "html": "<h1 class=\"text\">Welcome</h1>",
+  "modified": "2026-12-14 13:35:32.096355",
+  "name": "Kovaiprecision Welcome",
+  "private": 0,
+  "roles": [],
+  "script": "let txt = root_element.querySelector(\".text\");\n\nconst user = frappe.session.user;\n\ntxt.innerHTML = `<h1>Welcome <span>${user}!</span></h1>`;",
+  "style": "span{\n    color:#0571B8;\n}"
+ }
+]

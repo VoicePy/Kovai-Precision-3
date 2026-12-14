@@ -79,7 +79,8 @@
    "fieldname": "item",
    "fieldtype": "Link",
    "label": "Item",
-   "options": "Item"
+   "options": "Item",
+   "read_only": 1
   },
   {
    "fieldname": "serial_number",
@@ -96,7 +97,8 @@
    "fieldname": "approval_status",
    "fieldtype": "Select",
    "label": "Approval Status",
-   "options": "Draft\nPending\nApproved\nRejected"
+   "options": "Draft\nPending\nApproved\nRejected",
+   "permlevel": 1
   },
   {
    "fieldname": "column_break_bjtl",
@@ -134,7 +136,8 @@
   {
    "fieldname": "item_name",
    "fieldtype": "Data",
-   "label": "Item Name"
+   "label": "Item Name",
+   "read_only": 1
   },
   {
    "fetch_from": "item.warranty_period",
@@ -152,6 +155,7 @@
    "fieldtype": "Link",
    "label": "Approved By",
    "options": "User",
+   "permlevel": 1,
    "read_only": 1
   },
   {
@@ -159,6 +163,7 @@
    "fieldtype": "Select",
    "label": "Email Status",
    "options": "Not Sent\nSent\nFailed\nRetrying",
+   "permlevel": 1,
    "read_only": 1
   },
   {
@@ -174,7 +179,7 @@
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-12-11 10:37:09.665086",
+ "modified": "2026-12-14 14:44:13.270638",
  "modified_by": "Administrator",
  "module": "Kovai Precision",
  "name": "Warranty Activation Registration",

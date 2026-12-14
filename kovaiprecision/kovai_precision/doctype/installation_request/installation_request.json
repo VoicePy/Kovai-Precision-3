@@ -14,8 +14,8 @@
   "column_break_xocp",
   "installation_address",
   "item_details_section",
-  "item",
   "serial_number",
+  "item",
   "preferred_date",
   "preferred_time",
   "column_break_tkrp",
@@ -31,6 +31,7 @@
   "section_break_nzip",
   "pump_tested",
   "test_result",
+  "status",
   "column_break_aidh",
   "customer_signature"
  ],
@@ -166,12 +167,18 @@
    "fieldname": "installation_completion_datetime",
    "fieldtype": "Datetime",
    "label": "Installation Completion DateTime"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Draft\nPending\nApproved\nRejected"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-12-11 10:46:17.456262",
+ "modified": "2026-12-14 15:47:05.898833",
  "modified_by": "Administrator",
  "module": "Kovai Precision",
  "name": "Installation Request",
@@ -187,6 +194,18 @@
    "read": 1,
    "report": 1,
    "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Customer",
    "share": 1,
    "write": 1
   }
