@@ -1,3 +1,13 @@
+### DAY 2 CUSTOMIZATIONS
+
+- Correct Pump recommender TO User - (DOCTYPE `parent: product_specification, cd: pump_performance_point` => "GEMINI API TO RECCOMEND BASED ON USER INPUT AND AVAILBLE PUMP DATA", WEBPAGE).
+
+- Supplier Quality & Performance Analysis (REPOTRT)
+
+- POS => IN POS SCREEN => SHOW COPONENTS INSIDE A `PRODUCT BUNDLE`, `ITEM` based on `BOM & PRODUCT BUNDLE Doctypes` to cashier.
+
+- Customer Page - (Home WEBPAGE to access forms and webpage) 
+
 ### Kovai Precision
 
 Water pump manufacturing and retail
